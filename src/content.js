@@ -2,12 +2,12 @@
 export const defaultContent = {
   "name": "Edoh Gerard Lawson-Noudo",
   "location": "Marrakech-Safi · Maroc",
-  "availFr": "Disponible pour un stage en comptabilité, administration ou finance",
-  "availEn": "Available for an internship in accounting, administration or finance",
-  "leadFr": "Étudiant en économie et techniques quantitatives, formé à la comptabilité et à la gestion. Je construis des outils concrets pour suivre l'argent et les stocks : un classeur Excel VBA, une application web de dépenses en ligne.",
-  "leadEn": "Economics and quantitative techniques student with a background in accounting and management. I build practical tools to track money and stock: an Excel VBA workbook and a live expense-tracking web app.",
-  "langFr": "Français (natif) · Anglais B2 · Espagnol A2",
-  "langEn": "French (native) · English B2 · Spanish A2",
+  "availFr": "Disponible pour un stage en analyse quantitative ou en finance",
+  "availEn": "Available for an internship in quantitative analysis or finance",
+  "leadFr": "Étudiant en 2e année de Licence en Économie et Techniques Quantitatives, issu d'un Baccalauréat en Comptabilité et Gestion. Orienté vers les salles des marchés et la finance quantitative, je développe de façon autonome mes compétences en programmation et en analyse de données (Python, SQL, Excel VBA). Je prépare l'accès aux grandes écoles d'ingénieurs et de statistique-finance.",
+  "leadEn": "2nd-year student in Economics and Quantitative Techniques, with a background in Accounting and Management. Focused on trading rooms and quantitative finance, I am building my programming and data-analysis skills on my own (Python, SQL, Excel VBA). I am preparing for admission to top engineering and statistics-finance schools.",
+  "langFr": "Français (natif) · Anglais B2-C1 · Espagnol A2",
+  "langEn": "French (native) · English B2-C1 · Spanish A2",
   "aboutFr": "Je viens de la comptabilité : un baccalauréat en comptabilité et gestion au Togo, puis une licence en économie et techniques quantitatives à Safi. Ce qui m'intéresse, c'est de comprendre les chiffres d'une organisation et de les rendre lisibles.\n\nQuand un outil manque, je le construis : un suivi de stock sous Excel VBA, une application qui range les dépenses par catégorie. Je m'appuie aussi sur l'IA pour résoudre des problèmes et apprendre plus vite. À long terme, je vise la banque, la finance et les institutions économiques internationales.",
   "aboutEn": "I come from accounting: a baccalaureate in accounting and management in Togo, then a bachelor's in economics and quantitative techniques in Safi. What interests me is understanding an organisation's numbers and making them easy to read.\n\nWhen a tool is missing, I build it: a stock tracker in Excel VBA, an app that sorts expenses by category. I also use AI to solve problems and learn faster. In the long run, I am aiming at banking, finance and international economic institutions.",
   "interestsTitleFr": "Domaines visés à long terme",
@@ -38,7 +38,7 @@ export const defaultContent = {
       "en": "Quantitative analysis"
     }
   ],
-  "photoMain": "/gerard-portrait.jpg",
+  "photoMain": "/gerard-costume.jpg",
   "photoAbout": "/gerard-train.jpg",
   "cvUrl": "/CV-Gerard-Lawson-Noudo.pdf",
   "email": "gerardlawsonnoudo@gmail.com",
@@ -57,18 +57,33 @@ export const defaultContent = {
   ],
   "projects": [
     {
-      "titleFr": "Outil de gestion des stocks",
-      "titleEn": "Stock management tool",
-      "status": "done",
+      "titleFr": "Outil de gestion des stocks et ventes (Excel)",
+      "titleEn": "Stock and sales management tool (Excel)",
+      "status": "wip",
       "year": "2026",
-      "stack": "Excel VBA · SUMIFS",
+      "stack": "Excel avancé · XLOOKUP · SUMIFS · Tableau de bord",
       "image": "",
-      "descFr": "Un classeur Excel en français pour suivre le stock d'un commerce de meubles réparti sur deux sites : produits, ventes et mouvements entre points de vente.",
-      "descEn": "A French-language Excel workbook to track the stock of a furniture business spread over two locations: products, sales and transfers between locations.",
-      "bulletsFr": "Suivi des entrées et des sorties de stock\nTableau de bord pour visualiser les mouvements\nCalcul des seuils de réapprovisionnement par formules\nStock actuel calculé avec SUMIFS (entrées, sorties, ventes)",
-      "bulletsEn": "Tracking of stock in and out\nDashboard to visualise stock movements\nReorder thresholds calculated with formulas\nCurrent stock calculated with SUMIFS (incoming, outgoing, sales)",
-      "resultFr": "Un outil fonctionnel qui réduit le travail manuel et améliore la traçabilité.",
-      "resultEn": "A working tool that cuts manual work and improves traceability.",
+      "descFr": "Classeur conçu pour une boutique de meubles : produits, ventes, mouvements de stock et tableau de bord.",
+      "descEn": "Workbook designed for a furniture shop: products, sales, stock movements and a dashboard.",
+      "bulletsFr": "Classeur multi-feuilles (Produits, Ventes, Mouvements, Tableau de bord) relié par formules dynamiques (XLOOKUP, SUMIFS, COUNTIF)\nSuivi automatisé des stocks par emplacement (Magasin / Boutique)\nCalcul des marges et alertes de seuils de réapprovisionnement",
+      "bulletsEn": "Multi-sheet workbook (Products, Sales, Movements, Dashboard) linked by dynamic formulas (XLOOKUP, SUMIFS, COUNTIF)\nAutomated stock tracking by location (Warehouse / Shop)\nMargin calculation and reorder-threshold alerts",
+      "resultFr": "En cours : finalisation des graphiques et approfondissement des automatisations VBA sur des cas pratiques.",
+      "resultEn": "In progress: finishing the charts and going deeper into VBA automation on practical cases.",
+      "links": []
+    },
+    {
+      "titleFr": "Outil de gestion des stocks intégré (Excel VBA)",
+      "titleEn": "Integrated stock management tool (Excel VBA)",
+      "status": "wip",
+      "year": "2026",
+      "stack": "Excel VBA · Tableau de bord",
+      "image": "",
+      "descFr": "Développement indépendant d'un outil automatisé de suivi des entrées et sorties de stocks, avec tableau de bord dynamique.",
+      "descEn": "Independent development of an automated tool to track stock in and out, with a dynamic dashboard.",
+      "bulletsFr": "Suivi automatisé des entrées et sorties de stocks\nFormules de calcul des seuils de réapprovisionnement\nMoins de saisies manuelles, suivi plus fiable",
+      "bulletsEn": "Automated tracking of stock in and out\nReorder-threshold calculation formulas\nFewer manual entries, more reliable tracking",
+      "resultFr": "En cours : exercices et nouveaux cas pratiques VBA pour consolider la maîtrise.",
+      "resultEn": "In progress: exercises and new VBA practical cases to consolidate my skills.",
       "links": []
     },
     {
@@ -76,10 +91,10 @@ export const defaultContent = {
       "titleEn": "Expense tracking app",
       "status": "live",
       "year": "2026",
-      "stack": "React · Vite · Supabase · Vercel",
+      "stack": "VS Code · Supabase · Vercel · Claude",
       "image": "",
-      "descFr": "Une application web pour suivre ses dépenses personnelles et son budget, en ligne et utilisée au quotidien.",
-      "descEn": "A web app to track personal expenses and budget, online and used day to day.",
+      "descFr": "Application de suivi et de visualisation des dépenses par catégorie, conçue avec l'assistance de Claude, mise en production et accessible en ligne.",
+      "descEn": "App to track and visualise expenses by category, built with Claude's assistance, deployed and available online.",
       "bulletsFr": "Connexion sécurisée par compte\nRevenus, budgets et dépenses par catégorie, avec graphique\nPlusieurs devises (EUR, USD, FCFA, MAD, JPY, CNY) et export CSV\nDonnées dans Supabase (PostgreSQL) avec sécurité par ligne",
       "bulletsEn": "Secure sign-in by account\nIncome, budgets and expenses by category, with a chart\nSeveral currencies (EUR, USD, XOF, MAD, JPY, CNY) and CSV export\nData in Supabase (PostgreSQL) with row-level security",
       "resultFr": "Une application fonctionnelle pour gérer et suivre ses dépenses mensuelles.",
@@ -92,45 +107,6 @@ export const defaultContent = {
         {
           "label": "Code GitHub",
           "url": "https://github.com/GERARDOFLOREZ/gestion-depenses"
-        }
-      ]
-    },
-    {
-      "titleFr": "Recherche en économie quantitative",
-      "titleEn": "Quantitative economics research",
-      "status": "done",
-      "year": "2026",
-      "stack": "Statistics · Econometrics",
-      "image": "",
-      "descFr": "Travaux de recherche sur des sujets d'économie, avec présentation des résultats.",
-      "descEn": "Research work on economics topics, with a presentation of the results.",
-      "bulletsFr": "Étude des méthodes d'analyse statistique et économétrique\nPrésentation des résultats devant des comités académiques\nCommunication de résultats techniques à l'écrit et à l'oral",
-      "bulletsEn": "Study of statistical and econometric analysis methods\nResults presented to academic committees\nCommunicating technical results in writing and orally",
-      "resultFr": "",
-      "resultEn": "",
-      "links": []
-    },
-    {
-      "titleFr": "AVENIX Digital Solutions",
-      "titleEn": "AVENIX Digital Solutions",
-      "status": "live",
-      "year": "2026",
-      "stack": "React · Supabase · Vercel",
-      "image": "",
-      "descFr": "Site de services numériques avec réalisations, contact et espace client. Inscription par email et accès administrateur en place, base de données Supabase configurée par mes soins et déploiement sur Vercel via GitHub. La connexion Google est en cours.",
-      "descEn": "Digital services website with a portfolio, contact and a client area. Email sign-up and admin access work, I set up the Supabase database myself, and the site is deployed on Vercel through GitHub. Google sign-in is in progress.",
-      "bulletsFr": "",
-      "bulletsEn": "",
-      "resultFr": "",
-      "resultEn": "",
-      "links": [
-        {
-          "label": "Voir le site",
-          "url": "https://gerard-digital-solution.vercel.app"
-        },
-        {
-          "label": "Code GitHub",
-          "url": "https://github.com/GERARDOFLOREZ/gerard-digital-solution"
         }
       ]
     },
@@ -155,120 +131,107 @@ export const defaultContent = {
       ]
     },
     {
-      "titleFr": "WEBORA",
-      "titleEn": "WEBORA",
-      "status": "concept",
+      "titleFr": "AVENIX Digital Solutions",
+      "titleEn": "AVENIX Digital Solutions",
+      "status": "live",
       "year": "2026",
-      "stack": "HTML · CSS · JavaScript",
+      "stack": "React · Supabase · Vercel",
       "image": "",
-      "descFr": "Site vitrine pour une offre de création de sites : présentation, cas d'usage par métier (restaurant, agence immobilière, salon de beauté, cabinet médical, e-commerce), contact par email et WhatsApp.",
-      "descEn": "Showcase site for a web design offer: introduction, use cases by trade (restaurant, real estate, beauty salon, medical practice, e-commerce), contact by email and WhatsApp.",
+      "descFr": "Site de services numériques avec réalisations, contact et espace client. Inscription par email et accès administrateur en place, base de données Supabase configurée par mes soins et déploiement sur Vercel via GitHub. La connexion Google est en cours.",
+      "descEn": "Digital services website with a portfolio, contact and a client area. Email sign-up and admin access work, I set up the Supabase database myself, and the site is deployed on Vercel through GitHub. Google sign-in is in progress.",
       "bulletsFr": "",
       "bulletsEn": "",
       "resultFr": "",
       "resultEn": "",
-      "links": []
-    },
-    {
-      "titleFr": "LocalSync",
-      "titleEn": "LocalSync",
-      "status": "validation",
-      "year": "2026",
-      "stack": "Excel · CSV",
-      "image": "",
-      "descFr": "Idée de produit pour les commerces locaux, encore à l'étape de validation. Liste de plus de 80 prospects à Safi et Marrakech (restaurants, cafés, pharmacies), suivi d'appels et objectif de 30 appels pour 10 réponses positives. Pas encore de produit construit.",
-      "descEn": "Product idea for local businesses, still at the validation stage. A list of 80+ prospects in Safi and Marrakech (restaurants, cafés, pharmacies), a call tracker and a target of 30 calls for 10 positive answers. No product built yet.",
-      "bulletsFr": "",
-      "bulletsEn": "",
-      "resultFr": "",
-      "resultEn": "",
-      "links": []
+      "links": [
+        {
+          "label": "Voir le site",
+          "url": "https://gerard-digital-solution.vercel.app"
+        },
+        {
+          "label": "Code GitHub",
+          "url": "https://github.com/GERARDOFLOREZ/gerard-digital-solution"
+        }
+      ]
     }
   ],
   "skills": [
     {
-      "group": "finance",
-      "name": "Comptabilité générale et analytique",
-      "nameEn": "General and cost accounting",
+      "group": "quant",
+      "name": "Statistiques descriptives et inférentielles",
+      "nameEn": "Descriptive and inferential statistics",
+      "fr": "en consolidation",
+      "en": "being consolidated"
+    },
+    {
+      "group": "quant",
+      "name": "Notions d'économétrie",
+      "nameEn": "Basics of econometrics",
+      "fr": "en révision",
+      "en": "under review"
+    },
+    {
+      "group": "quant",
+      "name": "Analyse micro et macroéconomique",
+      "nameEn": "Micro and macroeconomic analysis",
       "fr": "",
       "en": ""
     },
     {
-      "group": "finance",
-      "name": "Analyse des états financiers",
-      "nameEn": "Financial statement analysis",
-      "fr": "",
-      "en": ""
-    },
-    {
-      "group": "finance",
+      "group": "quant",
       "name": "Mathématiques financières",
       "nameEn": "Financial mathematics",
       "fr": "",
       "en": ""
     },
     {
-      "group": "finance",
-      "name": "Modélisation financière",
-      "nameEn": "Financial modelling",
-      "fr": "notions",
-      "en": "foundations"
-    },
-    {
-      "group": "finance",
-      "name": "Évaluation d'entreprises",
-      "nameEn": "Business valuation",
-      "fr": "notions",
-      "en": "foundations"
-    },
-    {
-      "group": "data",
-      "name": "Analyse économique (micro et macro)",
-      "nameEn": "Economic analysis (micro and macro)",
+      "group": "quant",
+      "name": "Comptabilité générale et analytique",
+      "nameEn": "General and cost accounting",
       "fr": "",
       "en": ""
     },
     {
-      "group": "data",
-      "name": "Modélisation économique",
-      "nameEn": "Economic modelling",
-      "fr": "notions",
-      "en": "foundations"
-    },
-    {
-      "group": "data",
-      "name": "Statistiques descriptives et inférentielles",
-      "nameEn": "Descriptive and inferential statistics",
+      "group": "quant",
+      "name": "Analyse des états financiers",
+      "nameEn": "Financial statement analysis",
       "fr": "",
       "en": ""
     },
     {
-      "group": "data",
-      "name": "Raisonnement quantitatif",
-      "nameEn": "Quantitative reasoning",
+      "group": "quant",
+      "name": "Bases d'évaluation d'entreprises",
+      "nameEn": "Business valuation basics",
       "fr": "",
       "en": ""
     },
     {
-      "group": "data",
-      "name": "Résolution de problèmes",
-      "nameEn": "Problem solving",
+      "group": "quant",
+      "name": "Outils de calcul et tableaux prévisionnels sous Excel",
+      "nameEn": "Calculation tools and forecast tables in Excel",
       "fr": "",
       "en": ""
     },
     {
-      "group": "tools",
-      "name": "Microsoft Excel",
-      "nameEn": "Microsoft Excel",
-      "fr": "avancé : VBA, tableaux croisés dynamiques",
-      "en": "advanced: VBA, pivot tables"
+      "group": "prog",
+      "name": "Python",
+      "nameEn": "Python",
+      "fr": "NetAcad, en cours",
+      "en": "NetAcad, in progress"
     },
     {
-      "group": "tools",
-      "name": "Sage 100",
-      "nameEn": "Sage 100",
-      "fr": "",
-      "en": ""
+      "group": "prog",
+      "name": "SQL : requêtes, filtrage et tri",
+      "nameEn": "SQL: queries, filtering and sorting",
+      "fr": "SQLBolt, en cours",
+      "en": "SQLBolt, in progress"
+    },
+    {
+      "group": "prog",
+      "name": "Excel avancé",
+      "nameEn": "Advanced Excel",
+      "fr": "XLOOKUP, SUMIFS, tableaux croisés dynamiques, bases VBA",
+      "en": "XLOOKUP, SUMIFS, pivot tables, VBA basics"
     },
     {
       "group": "tools",
@@ -279,84 +242,49 @@ export const defaultContent = {
     },
     {
       "group": "tools",
-      "name": "React + Vite",
-      "nameEn": "React + Vite",
-      "fr": "projets réels",
-      "en": "real projects"
+      "name": "VS Code, Supabase, Vercel",
+      "nameEn": "VS Code, Supabase, Vercel",
+      "fr": "",
+      "en": ""
     },
     {
       "group": "tools",
-      "name": "JavaScript",
-      "nameEn": "JavaScript",
-      "fr": "projets réels",
-      "en": "real projects"
-    },
-    {
-      "group": "tools",
-      "name": "Supabase",
-      "nameEn": "Supabase",
-      "fr": "auth, base de données, RLS",
-      "en": "auth, database, RLS"
-    },
-    {
-      "group": "tools",
-      "name": "Vercel · GitHub",
-      "nameEn": "Vercel · GitHub",
-      "fr": "déploiement",
-      "en": "deployment"
-    },
-    {
-      "group": "tools",
-      "name": "Visual Studio Code",
-      "nameEn": "Visual Studio Code",
-      "fr": "bases",
-      "en": "basics"
-    },
-    {
-      "group": "tools",
-      "name": "Claude et ChatGPT",
-      "nameEn": "Claude and ChatGPT",
-      "fr": "intermédiaire",
-      "en": "intermediate"
+      "name": "Sage 100",
+      "nameEn": "Sage 100",
+      "fr": "découverte, essai 15 jours",
+      "en": "discovery, 15-day trial"
     },
     {
       "group": "soft",
-      "name": "Gestion administrative",
-      "nameEn": "Administrative management",
+      "name": "Rigueur et honnêteté intellectuelle",
+      "nameEn": "Rigour and intellectual honesty",
       "fr": "",
       "en": ""
     },
     {
       "group": "soft",
-      "name": "Esprit analytique",
-      "nameEn": "Analytical mindset",
+      "name": "Esprit analytique et quantitatif",
+      "nameEn": "Analytical and quantitative mindset",
       "fr": "",
       "en": ""
     },
     {
       "group": "soft",
-      "name": "Travail en équipe",
-      "nameEn": "Teamwork",
+      "name": "Apprentissage autonome",
+      "nameEn": "Self-directed learning",
       "fr": "",
       "en": ""
     },
     {
       "group": "soft",
-      "name": "Communication claire",
-      "nameEn": "Clear communication",
-      "fr": "",
-      "en": ""
-    },
-    {
-      "group": "soft",
-      "name": "Organisation",
-      "nameEn": "Organisation",
+      "name": "Organisation et résolution de problèmes",
+      "nameEn": "Organisation and problem solving",
       "fr": "",
       "en": ""
     }
   ],
-  "skillNoteFr": "Je ne maîtrise pas encore SQL ni Python. Je les apprends au fil de mes études et de mes projets.",
-  "skillNoteEn": "I do not use SQL or Python yet. I am learning them through my studies and projects.",
+  "skillNoteFr": "Python et SQL sont en cours d'apprentissage (NetAcad, SQLBolt) ; je pratique déjà Excel VBA.",
+  "skillNoteEn": "I am still learning Python and SQL (NetAcad, SQLBolt); I already use Excel VBA.",
   "edu": [
     {
       "fr": "Licence en économie et techniques quantitatives",

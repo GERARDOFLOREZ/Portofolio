@@ -281,11 +281,11 @@ function Editor() {
               <div className="g2">
                 <label className="fld">
                   <span className="lbl">Catégorie</span>
-                  <select className="in" value={k.group || 'tools'} onChange={(e) => edit((c) => { c.skills[i].group = e.target.value })}>
-                    <option value="finance">Domaine financier et comptable</option>
-                    <option value="data">Analyse de données et économie</option>
-                    <option value="tools">Outils et technologies</option>
-                    <option value="soft">Compétences transversales</option>
+                  <select className="in" value={({ finance: 'quant', data: 'quant' })[k.group] || k.group || 'tools'} onChange={(e) => edit((c) => { c.skills[i].group = e.target.value })}>
+                    <option value="quant">Quantitatif, économie et finance</option>
+                    <option value="prog">Programmation et données</option>
+                    <option value="tools">Outils et environnement</option>
+                    <option value="soft">Savoir-être</option>
                   </select>
                 </label>
                 <Field label="Compétence (FR)" value={k.name} onChange={(v) => edit((c) => { c.skills[i].name = v })} />

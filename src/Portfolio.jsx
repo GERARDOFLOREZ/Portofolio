@@ -318,11 +318,13 @@ function About({ s }) {
 
 /* ---------- Compétences ---------- */
 const GROUPS = [
-  ['finance', 'Domaine financier et comptable', 'Finance and accounting'],
-  ['data', 'Analyse de données et économie', 'Data analysis and economics'],
-  ['tools', 'Outils et technologies', 'Tools and technologies'],
-  ['soft', 'Compétences transversales', 'Transferable skills'],
+  ['quant', 'Quantitatif, économie et finance', 'Quantitative, economics and finance'],
+  ['prog', 'Programmation et données', 'Programming and data'],
+  ['tools', 'Outils et environnement', 'Tools and environment'],
+  ['soft', 'Savoir-être', 'Soft skills'],
 ]
+// anciens noms de groupes enregistrés dans la base
+const GROUP_ALIAS = { finance: 'quant', data: 'quant' }
 
 function Skills({ s }) {
   const list = s.skills || []
@@ -331,7 +333,7 @@ function Skills({ s }) {
       <h2><Bi fr="Compétences" en="Skills" /></h2>
       <div className="skillgroups">
         {GROUPS.map(([g, fr, en]) => {
-          const items = list.map((k, i) => ({ ...k, i })).filter((k) => (k.group || 'tools') === g)
+          const items = list.map((k, i) => ({ ...k, i })).filter((k) => (GROUP_ALIAS[k.group] || k.group || 'tools') === g)
           if (!items.length) return null
           return (
             <div className="sgroup" key={g}>
