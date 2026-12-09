@@ -4,6 +4,15 @@ import { supabase, loadContent, saveContent, uploadFile } from './supabase.js'
 import { STATUS, safeUrl } from './util.js'
 import { translateFr } from './translate.js'
 
+const TABS = [
+  ['accueil', 'Accueil'],
+  ['projets', 'Projets'],
+  ['apropos', 'À propos'],
+  ['competences', 'Compétences'],
+  ['parcours', 'Parcours'],
+  ['contact', 'Contact'],
+]
+
 const clone = (x) => JSON.parse(JSON.stringify(x))
 
 function Field({ label, value, onChange, area, rows = 4, type = 'text' }) {
@@ -51,10 +60,10 @@ function FileField({ label, value, onChange, kind, folder, hint }) {
           <input type="file" accept={accept} onChange={pick} disabled={state.busy} style={{ display: 'none' }} />
         </label>
       </div>
-      {hint && <small className="hint">{hint}</small>}
-      {state.msg && <small className="hint" style={{ color: state.err ? '#d33' : 'inherit' }}>{state.msg}</small>}
+      {hint && <small className="fhint">{hint}</small>}
+      {state.msg && <small className="fhint" style={{ color: state.err ? '#d33' : 'inherit' }}>{state.msg}</small>}
       <details style={{ marginTop: 6 }}>
-        <summary className="hint">Adresse du fichier (avancé)</summary>
+        <summary className="fhint">Adresse du fichier (avancé)</summary>
         <input className="in" type="text" value={value || ''} onChange={(e) => onChange(e.target.value)} />
       </details>
     </div>
@@ -133,6 +142,14 @@ function Editor() {
   const [msg, setMsg] = useState({ t: 'Chargement…', err: false })
   const [busy, setBusy] = useState(false)
   const [auto, setAuto] = useState(true)
+  const [tab, setTabState] = useState(() => {
+    try { return sessionStorage.getItem('admin-tab') || 'accueil' } catch { return 'accueil' }
+  })
+  const setTab = (t) => {
+    setTabState(t)
+    try { sessionStorage.setItem('admin-tab', t) } catch { /* ignore */ }
+    window.scrollTo({ top: 0 })
+  }
   const base = useRef(null)
 
   useEffect(() => {
@@ -201,9 +218,15 @@ function Editor() {
     <div className="ed">
       <div className="ed-in">
         <h2>Modifier le site</h2>
+        <nav className="tabs" role="tablist" aria-label="Sections du site">
+          {TABS.map(([k, label]) => (
+            <button key={k} type="button" role="tab" aria-selected={tab === k}
+              className={'tab' + (tab === k ? ' on' : '')} onClick={() => setTab(k)}>{label}</button>
+          ))}
+        </nav>
 
-        <section className="sec">
-          <h3>Profil</h3>
+        <section className="sec" hidden={tab !== 'accueil'}>
+          <h3>Accueil : présentation, photos et CV</h3>
           <div className="g2"><Field label="Nom complet" {...field('name')} /><Field label="Lieu" {...field('location')} /></div>
           <Field label="Présentation (FR)" area {...field('leadFr')} />
           <Field label="Présentation (EN)" area {...field('leadEn')} />
@@ -217,7 +240,7 @@ function Editor() {
           <LinksEditor links={d.links} upd={(fn) => edit((c) => fn(c.links))} />
         </section>
 
-        <section className="sec">
+        <section className="sec" hidden={tab !== 'apropos'}>
           <h3>À propos</h3>
           <Field label="Texte (FR) — séparez les paragraphes par une ligne vide" area rows={8} {...field('aboutFr')} />
           <Field label="Texte (EN)" area rows={8} {...field('aboutEn')} />
@@ -236,13 +259,13 @@ function Editor() {
           </div>
         </section>
 
-        <section className="sec">
+        <section className="sec" hidden={tab !== 'projets'}>
           <h3>Projets</h3>
           {d.projects.map((p, i) => {
             const up = (fn) => edit((c) => fn(c.projects[i]))
             return (
-              <div className="item" key={i}>
-                <h3>{i + 1}. {p.titleFr || 'Nouveau projet'}</h3>
+              <details className="item acc" key={i}>
+                <summary><span className="nb">{i + 1}</span><span className="ttl">{p.titleFr || 'Nouveau projet'}</span><span className="sub">{(STATUS[p.status] || [''])[0]}{p.year ? ' · ' + p.year : ''}</span></summary>
                 <div className="g2">
                   <Field label="Titre (FR)" value={p.titleFr} onChange={(v) => up((x) => { x.titleFr = v })} />
                   <Field label="Titre (EN)" value={p.titleEn} onChange={(v) => up((x) => { x.titleEn = v })} />
@@ -256,7 +279,7 @@ function Editor() {
                   </label>
                   <Field label="Technologies" value={p.stack} onChange={(v) => up((x) => { x.stack = v })} />
                   <Field label="Année" value={p.year} onChange={(v) => up((x) => { x.year = v })} />
-                  <Field label="Image (chemin dans public/projects/)" value={p.image} onChange={(v) => up((x) => { x.image = v })} />
+                  <FileField label="Image du projet" kind="image" folder="projects" value={p.image} onChange={(v) => up((x) => { x.image = v })} />
                 </div>
                 <Field label="Description (FR)" area value={p.descFr} onChange={(v) => up((x) => { x.descFr = v })} />
                 <Field label="Description (EN)" area value={p.descEn} onChange={(v) => up((x) => { x.descEn = v })} />
@@ -266,7 +289,7 @@ function Editor() {
                 <Field label="Résultat (EN)" value={p.resultEn} onChange={(v) => up((x) => { x.resultEn = v })} />
                 <LinksEditor links={p.links || []} upd={(fn) => up((x) => { x.links = x.links || []; fn(x.links) })} />
                 <Moves arr={d.projects} i={i} upd={(fn) => edit((c) => fn(c.projects))} />
-              </div>
+              </details>
             )
           })}
           <div className="btns">
@@ -274,10 +297,11 @@ function Editor() {
           </div>
         </section>
 
-        <section className="sec">
+        <section className="sec" hidden={tab !== 'competences'}>
           <h3>Compétences</h3>
           {d.skills.map((k, i) => (
-            <div className="item" key={i}>
+            <details className="item acc" key={i}>
+              <summary><span className="nb">{i + 1}</span><span className="ttl">{k.name || 'Nouvelle compétence'}</span><span className="sub">{k.fr || ''}</span></summary>
               <div className="g2">
                 <label className="fld">
                   <span className="lbl">Catégorie</span>
@@ -294,7 +318,7 @@ function Editor() {
                 <Field label="Niveau (EN)" value={k.en} onChange={(v) => edit((c) => { c.skills[i].en = v })} />
               </div>
               <Moves arr={d.skills} i={i} upd={(fn) => edit((c) => fn(c.skills))} />
-            </div>
+            </details>
           ))}
           <div className="btns">
             <button type="button" className="btn small" onClick={() => edit((c) => c.skills.push({ group: 'tools', name: '', nameEn: '', fr: '', en: '' }))}>Ajouter une compétence</button>
@@ -303,8 +327,8 @@ function Editor() {
           <Field label="Note sous les compétences (EN)" area rows={2} {...field('skillNoteEn')} />
         </section>
 
-        <section className="sec">
-          <h3>Formation</h3>
+        <section className="sec" hidden={tab !== 'parcours'}>
+          <h3>Parcours : formation</h3>
           {d.edu.map((e, i) => (
             <div className="item" key={i}>
               <div className="g2">
@@ -320,7 +344,7 @@ function Editor() {
           </div>
         </section>
 
-        <section className="sec">
+        <section className="sec" hidden={tab !== 'contact'}>
           <h3>Contact</h3>
           <div className="g2"><Field label="Email" type="email" {...field('email')} /><Field label="Téléphone / WhatsApp" {...field('phone')} /></div>
           <Field label="Texte d’accueil (FR)" {...field('contactFr')} />
