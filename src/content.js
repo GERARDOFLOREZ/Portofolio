@@ -18,8 +18,8 @@ export const defaultContent = {
       "en": "Market finance"
     },
     {
-      "fr": "Investissement et capital-investissement (private equity)",
-      "en": "Investment and private equity"
+      "fr": "Finance d'entreprise et investissement",
+      "en": "Corporate finance and investment"
     },
     {
       "fr": "Finance quantitative",
