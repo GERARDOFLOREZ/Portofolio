@@ -59,17 +59,22 @@ export const defaultContent = {
     {
       "titleFr": "Outil de gestion des stocks et ventes (Excel)",
       "titleEn": "Stock and sales management tool (Excel)",
-      "status": "done",
+      "status": "concept",
       "year": "2026",
-      "stack": "Excel avancé · XLOOKUP · SUMIFS · Tableau de bord",
+      "stack": "Excel avancé · XLOOKUP · INDEX/MATCH · SUMIFS · COUNTIF",
       "image": "",
-      "descFr": "Classeur conçu pour une boutique de meubles : produits, ventes, mouvements de stock et tableau de bord.",
-      "descEn": "Workbook designed for a furniture shop: products, sales, stock movements and a dashboard.",
-      "bulletsFr": "Classeur multi-feuilles (Produits, Ventes, Mouvements, Tableau de bord) relié par formules dynamiques (XLOOKUP, SUMIFS, COUNTIF)\nSuivi automatisé des stocks par emplacement (Magasin / Boutique)\nCalcul des marges et alertes de seuils de réapprovisionnement\nTableau de bord dynamique pour suivre les entrées, les sorties et le stock actuel",
-      "bulletsEn": "Multi-sheet workbook (Products, Sales, Movements, Dashboard) linked by dynamic formulas (XLOOKUP, SUMIFS, COUNTIF)\nAutomated stock tracking by location (Warehouse / Shop)\nMargin calculation and reorder-threshold alerts\nDynamic dashboard to follow stock in, stock out and current stock",
-      "resultFr": "Moins de saisies manuelles et un suivi des stocks plus fiable.",
-      "resultEn": "Fewer manual entries and more reliable stock tracking.",
-      "links": []
+      "descFr": "Prototype de classeur Excel conçu pour une boutique de meubles ; pas encore utilisé en conditions réelles. Il suit le stock, les ventes et les mouvements entre le magasin et la boutique.",
+      "descEn": "Prototype Excel workbook designed for a furniture shop; not yet used in real conditions. It tracks stock, sales and movements between the warehouse and the shop.",
+      "bulletsFr": "4 feuilles (Produits, Ventes, Mouvements, Tableau de bord) reliées par des formules (XLOOKUP, INDEX/MATCH, SUMIFS, COUNTIF)\nStock actuel calculé par emplacement (Magasin / Boutique) à partir des entrées, sorties et ventes\nStatuts automatiques « Stock faible » et « Rupture »\nChiffre d'affaires, marge et bénéfice calculés pour chaque vente\nTableau de bord d'indicateurs : valeur du stock, ventes par catégorie, répartition Magasin / Boutique",
+      "bulletsEn": "4 sheets (Products, Sales, Movements, Dashboard) linked by formulas (XLOOKUP, INDEX/MATCH, SUMIFS, COUNTIF)\nCurrent stock calculated by location (Warehouse / Shop) from stock in, stock out and sales\nAutomatic \"Low stock\" and \"Out of stock\" statuses\nRevenue, margin and profit calculated for each sale\nDashboard of indicators: stock value, sales by category, Warehouse / Shop split",
+      "resultFr": "Fichier de démonstration avec quelques données d'exemple, consultable en ligne.",
+      "resultEn": "Demo file with a few sample entries, viewable online.",
+      "links": [
+        {
+          "label": "Consulter le classeur",
+          "url": "https://1drv.ms/x/c/7eca3165f06d3206/IQDIJn_TZETRR4p1A37hL_7wAXdOB1Mj8TYRc-7_rOJos5Q?e=uX1jvP"
+        }
+      ]
     },
     {
       "titleFr": "Portfolio web personnel",
