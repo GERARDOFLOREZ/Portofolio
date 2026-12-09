@@ -14,24 +14,24 @@ export const defaultContent = {
   "interestsTitleEn": "Long-term fields",
   "interests": [
     {
-      "fr": "Économie",
-      "en": "Economics"
+      "fr": "Finance de marché",
+      "en": "Market finance"
     },
     {
-      "fr": "Comptabilité",
-      "en": "Accounting"
+      "fr": "Investissement et capital-investissement (private equity)",
+      "en": "Investment and private equity"
     },
     {
-      "fr": "Finance",
-      "en": "Finance"
+      "fr": "Finance quantitative",
+      "en": "Quantitative finance"
     },
     {
-      "fr": "Banque",
-      "en": "Banking"
+      "fr": "Actuariat et statistique appliquée",
+      "en": "Actuarial science and applied statistics"
     },
     {
-      "fr": "Institutions financières et économiques internationales",
-      "en": "International financial and economic institutions"
+      "fr": "Économie appliquée",
+      "en": "Applied economics"
     },
     {
       "fr": "Analyse quantitative",
