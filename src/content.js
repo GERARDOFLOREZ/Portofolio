@@ -4,12 +4,12 @@ export const defaultContent = {
   "location": "Marrakech-Safi · Maroc",
   "availFr": "Disponible pour un stage en analyse quantitative ou en finance",
   "availEn": "Available for an internship in quantitative analysis or finance",
-  "leadFr": "Étudiant en 2e année de Licence en Économie et Techniques Quantitatives, issu d'un Baccalauréat en Comptabilité et Gestion. Orienté vers les salles des marchés et la finance quantitative, je développe de façon autonome mes compétences en programmation et en analyse de données (Python, SQL, Excel VBA). Je prépare l'accès aux grandes écoles d'ingénieurs et de statistique-finance.",
-  "leadEn": "2nd-year student in Economics and Quantitative Techniques, with a background in Accounting and Management. Focused on trading rooms and quantitative finance, I am building my programming and data-analysis skills on my own (Python, SQL, Excel VBA). I am preparing for admission to top engineering and statistics-finance schools.",
+  "leadFr": "Étudiant en 2e année de Licence en Économie et Techniques Quantitatives, issu d'un Baccalauréat en Comptabilité et Gestion. Orienté vers les salles des marchés et la finance quantitative, je développe de façon autonome mes compétences en programmation et en analyse de données (Python, SQL, Excel). Je prépare l'accès aux grandes écoles d'ingénieurs et de statistique-finance.",
+  "leadEn": "2nd-year student in Economics and Quantitative Techniques, with a background in Accounting and Management. Focused on trading rooms and quantitative finance, I am building my programming and data-analysis skills on my own (Python, SQL, Excel). I am preparing for admission to top engineering and statistics-finance schools.",
   "langFr": "Français (natif) · Anglais B2-C1 · Espagnol A2",
   "langEn": "French (native) · English B2-C1 · Spanish A2",
-  "aboutFr": "Je viens de la comptabilité : un baccalauréat en comptabilité et gestion au Togo, puis une licence en économie et techniques quantitatives à Safi. Ce qui m'intéresse, c'est de comprendre les chiffres d'une organisation et de les rendre lisibles.\n\nQuand un outil manque, je le construis : un suivi de stock sous Excel VBA, une application qui range les dépenses par catégorie. Je m'appuie aussi sur l'IA pour résoudre des problèmes et apprendre plus vite. À long terme, je vise la banque, la finance et les institutions économiques internationales.",
-  "aboutEn": "I come from accounting: a baccalaureate in accounting and management in Togo, then a bachelor's in economics and quantitative techniques in Safi. What interests me is understanding an organisation's numbers and making them easy to read.\n\nWhen a tool is missing, I build it: a stock tracker in Excel VBA, an app that sorts expenses by category. I also use AI to solve problems and learn faster. In the long run, I am aiming at banking, finance and international economic institutions.",
+  "aboutFr": "Je viens de la comptabilité : un baccalauréat en comptabilité et gestion au Togo, puis une licence en économie et techniques quantitatives à Safi. Ce qui m'intéresse, c'est de comprendre les chiffres d'une organisation et de les rendre lisibles.\n\nQuand un outil manque, je le construis : un suivi de stock sous Excel, une application qui range les dépenses par catégorie. Je m'appuie aussi sur l'IA pour résoudre des problèmes et apprendre plus vite. À long terme, je vise la banque, la finance et les institutions économiques internationales.",
+  "aboutEn": "I come from accounting: a baccalaureate in accounting and management in Togo, then a bachelor's in economics and quantitative techniques in Safi. What interests me is understanding an organisation's numbers and making them easy to read.\n\nWhen a tool is missing, I build it: a stock tracker in Excel, an app that sorts expenses by category. I also use AI to solve problems and learn faster. In the long run, I am aiming at banking, finance and international economic institutions.",
   "interestsTitleFr": "Domaines visés à long terme",
   "interestsTitleEn": "Long-term fields",
   "interests": [
@@ -59,32 +59,41 @@ export const defaultContent = {
     {
       "titleFr": "Outil de gestion des stocks et ventes (Excel)",
       "titleEn": "Stock and sales management tool (Excel)",
-      "status": "wip",
+      "status": "done",
       "year": "2026",
       "stack": "Excel avancé · XLOOKUP · SUMIFS · Tableau de bord",
       "image": "",
       "descFr": "Classeur conçu pour une boutique de meubles : produits, ventes, mouvements de stock et tableau de bord.",
       "descEn": "Workbook designed for a furniture shop: products, sales, stock movements and a dashboard.",
-      "bulletsFr": "Classeur multi-feuilles (Produits, Ventes, Mouvements, Tableau de bord) relié par formules dynamiques (XLOOKUP, SUMIFS, COUNTIF)\nSuivi automatisé des stocks par emplacement (Magasin / Boutique)\nCalcul des marges et alertes de seuils de réapprovisionnement",
-      "bulletsEn": "Multi-sheet workbook (Products, Sales, Movements, Dashboard) linked by dynamic formulas (XLOOKUP, SUMIFS, COUNTIF)\nAutomated stock tracking by location (Warehouse / Shop)\nMargin calculation and reorder-threshold alerts",
-      "resultFr": "En cours : finalisation des graphiques et approfondissement des automatisations VBA sur des cas pratiques.",
-      "resultEn": "In progress: finishing the charts and going deeper into VBA automation on practical cases.",
+      "bulletsFr": "Classeur multi-feuilles (Produits, Ventes, Mouvements, Tableau de bord) relié par formules dynamiques (XLOOKUP, SUMIFS, COUNTIF)\nSuivi automatisé des stocks par emplacement (Magasin / Boutique)\nCalcul des marges et alertes de seuils de réapprovisionnement\nTableau de bord dynamique pour suivre les entrées, les sorties et le stock actuel",
+      "bulletsEn": "Multi-sheet workbook (Products, Sales, Movements, Dashboard) linked by dynamic formulas (XLOOKUP, SUMIFS, COUNTIF)\nAutomated stock tracking by location (Warehouse / Shop)\nMargin calculation and reorder-threshold alerts\nDynamic dashboard to follow stock in, stock out and current stock",
+      "resultFr": "Moins de saisies manuelles et un suivi des stocks plus fiable.",
+      "resultEn": "Fewer manual entries and more reliable stock tracking.",
       "links": []
     },
     {
-      "titleFr": "Outil de gestion des stocks intégré (Excel VBA)",
-      "titleEn": "Integrated stock management tool (Excel VBA)",
-      "status": "wip",
+      "titleFr": "Portfolio web personnel",
+      "titleEn": "Personal web portfolio",
+      "status": "live",
       "year": "2026",
-      "stack": "Excel VBA · Tableau de bord",
+      "stack": "React · Vite · Supabase · Vercel · Claude",
       "image": "",
-      "descFr": "Développement indépendant d'un outil automatisé de suivi des entrées et sorties de stocks, avec tableau de bord dynamique.",
-      "descEn": "Independent development of an automated tool to track stock in and out, with a dynamic dashboard.",
-      "bulletsFr": "Suivi automatisé des entrées et sorties de stocks\nFormules de calcul des seuils de réapprovisionnement\nMoins de saisies manuelles, suivi plus fiable",
-      "bulletsEn": "Automated tracking of stock in and out\nReorder-threshold calculation formulas\nFewer manual entries, more reliable tracking",
-      "resultFr": "En cours : exercices et nouveaux cas pratiques VBA pour consolider la maîtrise.",
-      "resultEn": "In progress: exercises and new VBA practical cases to consolidate my skills.",
-      "links": []
+      "descFr": "Portfolio bilingue (français / anglais) présentant mon parcours, mes compétences, mes projets et mon CV, consultable directement sur le site.",
+      "descEn": "Bilingual (French / English) portfolio presenting my background, skills, projects and CV, which can be read directly on the site.",
+      "bulletsFr": "Conception et mise en ligne du site\nCV consultable directement sur la page\nEspace d'administration sécurisé pour modifier les textes, les photos et le CV sans toucher au code\nConçu avec l'assistance de Claude",
+      "bulletsEn": "Design and launch of the site\nCV that can be read directly on the page\nSecure admin area to edit texts, photos and the CV without touching the code\nBuilt with Claude's assistance",
+      "resultFr": "",
+      "resultEn": "",
+      "links": [
+        {
+          "label": "Voir le site",
+          "url": "https://edoh-gerard-lawson-noudo.vercel.app"
+        },
+        {
+          "label": "Code GitHub",
+          "url": "https://github.com/GERARDOFLOREZ/Portofolio"
+        }
+      ]
     },
     {
       "titleFr": "Application de gestion des dépenses",
@@ -230,8 +239,8 @@ export const defaultContent = {
       "group": "prog",
       "name": "Excel avancé",
       "nameEn": "Advanced Excel",
-      "fr": "XLOOKUP, SUMIFS, tableaux croisés dynamiques, bases VBA",
-      "en": "XLOOKUP, SUMIFS, pivot tables, VBA basics"
+      "fr": "XLOOKUP, SUMIFS, tableaux croisés dynamiques",
+      "en": "XLOOKUP, SUMIFS, pivot tables"
     },
     {
       "group": "tools",
@@ -283,8 +292,8 @@ export const defaultContent = {
       "en": ""
     }
   ],
-  "skillNoteFr": "Python et SQL sont en cours d'apprentissage (NetAcad, SQLBolt) ; je pratique déjà Excel VBA.",
-  "skillNoteEn": "I am still learning Python and SQL (NetAcad, SQLBolt); I already use Excel VBA.",
+  "skillNoteFr": "Python et SQL sont en cours d'apprentissage (NetAcad, SQLBolt).",
+  "skillNoteEn": "I am still learning Python and SQL (NetAcad, SQLBolt).",
   "edu": [
     {
       "fr": "Licence en économie et techniques quantitatives",
