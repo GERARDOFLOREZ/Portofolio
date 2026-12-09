@@ -47,12 +47,33 @@ function CvPages({ url }) {
           if (dead) return
           const base = page.getViewport({ scale: 1 })
           const vp = page.getViewport({ scale: (width / base.width) * dpr })
+          const wrap = document.createElement('div')
+          wrap.className = 'cvwrap'
+          wrap.style.width = width + 'px'
           const c = document.createElement('canvas')
           c.width = Math.floor(vp.width); c.height = Math.floor(vp.height)
           c.style.width = width + 'px'; c.style.height = Math.floor(vp.height / dpr) + 'px'
           c.className = 'cvpage'
-          host.appendChild(c)
+          wrap.appendChild(c)
+          host.appendChild(wrap)
           await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise
+          // liens cliquables du PDF (téléphone, e-mail, LinkedIn, sites)
+          const css = page.getViewport({ scale: width / base.width })
+          const annots = await page.getAnnotations()
+          for (const a of annots) {
+            if (a.subtype !== 'Link' || !a.url || !/^(https?:|mailto:|tel:)/i.test(a.url)) continue
+            const [x1, y1, x2, y2] = css.convertToViewportRectangle(a.rect)
+            const l = document.createElement('a')
+            l.href = a.url
+            if (/^https?:/i.test(a.url)) { l.target = '_blank'; l.rel = 'noopener noreferrer' }
+            l.className = 'cvlink'
+            l.setAttribute('aria-label', a.url)
+            l.style.left = Math.min(x1, x2) + 'px'
+            l.style.top = Math.min(y1, y2) + 'px'
+            l.style.width = Math.abs(x2 - x1) + 'px'
+            l.style.height = Math.abs(y2 - y1) + 'px'
+            wrap.appendChild(l)
+          }
         }
         if (!dead) setState('ok')
       } catch { if (!dead) setState('err') }
